@@ -26,6 +26,15 @@ jobs:
       - run: cmba-agent version
       - run: cmba-agent manifest
 
+  public-export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every published file matches PUBLIC-SHA256SUMS
+        run: |
+          sha256sum -c --quiet PUBLIC-SHA256SUMS
+          test "$(git ls-files | grep -vxF PUBLIC-SHA256SUMS | wc -l)" = "$(wc -l < PUBLIC-SHA256SUMS)"
+
   wheel:
     runs-on: ubuntu-latest
     steps:
